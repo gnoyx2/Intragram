@@ -4,10 +4,11 @@ Versions follow the app version in `pubspec.yaml`. The wire protocol version
 (`kProtocolVersion` in `lib/core/constants.dart`) is listed because apps on
 different protocol versions refuse to talk to each other.
 
-## Unreleased
+## 1.0.3 (app `1.0.3+14`)
 
-Protocol 7, unchanged. Found in a real-device run on a Mac, a Windows 11 PC and
-a Linux Mint PC on the same Wi-Fi on 2026-11-28 and 2026-11-29.
+Protocol 7, unchanged: 1.0.3, 1.0.2, 1.0.1 and 1.0.0 talk to each other. Found
+in a real-device run on a Mac, a Windows 11 PC and a Linux Mint PC on the same
+Wi-Fi on 2026-11-28 and 2026-11-29.
 
 - Fixed (Windows): the browser guest portal hosted by the Windows app never
   connected and stayed on "connecting…". The Windows build carried the portal
