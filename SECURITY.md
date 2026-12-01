@@ -17,11 +17,13 @@ not include a working exploit against a third party.
 
 ## Supported versions
 
-This is a release candidate; no platform has completed real-device QA yet.
-Platform support requires the checks in `DEVICE_QA.md`. The wire protocol is
-versioned (`v7` today), and a device speaking any other version is refused at
-the handshake. Peers must use the same wire protocol. Use the current build
-for available security fixes.
+This is a release candidate: three-desktop real-hardware and cross-browser QA
+(macOS, Windows 11, Linux Mint) and simulator/emulator runs have passed with
+zero open failures, while physical phone and tablet real-device QA has not been
+completed yet. Platform support requires the checks in `DEVICE_QA.md`. The wire
+protocol is versioned (`v7` today), and a device speaking any other version is
+refused at the handshake. Peers must use the same wire protocol. Use the
+current build for available security fixes.
 
 ## Independent review
 

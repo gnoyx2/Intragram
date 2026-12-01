@@ -13,21 +13,18 @@
   기록 표를 커밋할 때도 IP, 기기 시리얼, 계정명 같은 식별 정보는 빼고 모델과 OS만
   적을 것.
 
-최신 커밋 자동·시뮬레이터·로컬 앱 검증(`818f852`, 2026-11-25): `large` 제외 **Flutter 테스트
-1,614개 통과**(실패·스킵 0), **대용량 자동 테스트(`test/large_transfer_test.dart`, 64/256 MiB 및
-1/4 GiB)** 통과(임시 파일 잔존 0), **브라우저 가드 22개 그룹**·웹 디자인·웹 프로토콜·릴리스 패키징
-Node/Python 회귀 스크립트 14종 통과, 정적 분석·포맷·250줄 상한 이슈 0건, GitHub Actions `ci`·`native`(Xcode 27.1
-macOS·iOS, Windows, Linux)·`pages` 모두 성공. Mac 한 대(macOS 27.0.1, Apple Silicon)에서 macOS
-릴리스 앱, iPhone·iPad 시뮬레이터(iOS 27.0), Android 17 에뮬레이터, 데스크톱·모바일 웹(Chromium,
-Edge, Firefox, Safari)과 브라우저 게스트 포털로 이 문서 전체 98개 ID 중 단일 Mac에서 실행 가능한
-**92개 ID를 모두 검증해 실패 0건**(에뮬레이트·로컬 완전 범위 **56개 PASS**, 실기기·타 OS 하위 조건이
-남은 **36개 PARTIAL**, 단일 Mac에서 실행 불가한 **6개 NOT RUN**: `N11`, `U3`, `U9`, `U20`,
-`8-Windows`, `8-Linux`)을 확인했다. macOS·iOS 빌드는 성공하지만 서드파티 `bonsoir_darwin` 경고,
-SPM 미지원 플러그인 안내, `objective_c` 프레임워크 경고 등이 남아 무경고 빌드는 아니다. 단일 Mac
-안의 시뮬레이터·에뮬레이터·자동 검사는 실제 서로 다른 물리 기기와 공유기 망에서의 단계 1·2 통과를
-대체하지 못하므로 정식 실기기 지원(`supported`) 상태는 여전히 미완료다.
+최신 데스크톱 실기기·교차 브라우저 및 자동 검증(`d7cf70b`·`44d9f12`, 2026-11-28~29): 같은 사설 Wi-Fi 공유기 망의
+물리 데스크톱 3대(Apple Silicon Mac `macOS 27.0.1`, x64 데스크톱 `Windows 11 Pro 26H2` 한국어, 노트북
+`Linux Mint 22.3 XFCE` `ko_KR.UTF-8`)와 교차 브라우저(레거시 게스트 포털, Chromium·Edge 웹 앱)로 데스크톱·웹
+대상 83개 집계 줄을 실행하고, 발견된 결함 11건(`e1671a1`·`d7cf70b`)을 모두 수정·재검증해 **열린 실패 0건**(완전
+범위 **46개 PASS**, 물리 마이크·오디오 청취·관리자/sudo·전역 접근성 등 비결함 잔여 조건만 남은 **36개 PARTIAL**,
+데스크톱 기기 코드 스캔 경로 미해당 **1개 NOT RUN**)을 확인했다(`Flutter 테스트 1,632개 통과`, 정적 분석·포맷·250줄
+상한 이슈 0건, Node/Python 회귀 스크립트 및 GitHub Actions `ci`·`pages`·`release` 성공). 앞서 수행한 단일 Mac
+시뮬레이터·에뮬레이터 검증(`818f852`, 2026-11-25: iPhone·iPad 시뮬레이터 `iOS 27.0`, Android 17 에뮬레이터,
+Chromium·Edge·Firefox·Safari 92개 실행 가능 ID 실패 0건)과 합산하더라도 **물리 휴대폰·태블릿 실기기 두 대 이상
+Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supported`, `DEVICE_QA_PASSED=true`) 상태는 여전히 미완료다.
 
-데스크톱·웹 추가 점검 대상(모두 실기기 NOT RUN):
+데스크톱·웹 잔여 수동 점검 대상(결함 외 사용자 청취·관리자 권한·특수 환경):
 
 - macOS 27(요청한 Golden Gate 프로필): 시스템 설정에서 투명도·대비·모션 토글을
   실행 중 반영, 전체 화면·타일링·파일 패널·시트의 공유 제한과 첫 프레임 배경 확인.
@@ -321,6 +318,28 @@ HTTP 요청이 없음을 확인했습니다. 테스트 전용 Flutter 진입점�
 | 단계 1·2 전 항목 | Linux x64 | — | `83e2b4248958` (`intragram-linux-x64.tar.gz`) | — | 2026-10-27 | NOT RUN | Linux 데스크톱 런타임 환경 없음 |
 | N3, F5, U15, 5a F8 | 브라우저 게스트 | — | 호스트 내장 웹(`7dc9a53fe02d`) | — | 2026-10-26 | NOT RUN | iOS QA 번들 게스트 접속 시 발견된 호스트 멈춤(`0x8BADF00D`)은 `7dc9a53`에서 수정 완료; Safari·Chrome·Firefox·Edge·iOS Safari·Android Chrome 실기기 수동 검증은 미실시 (헤드리스 자동 점검·CSP 응답만 확인) |
 
+
+### 2026-11-28~29 데스크톱 실기기 3대 및 교차 브라우저 검증과 열한 가지 수정 (`023d651` -> `e1671a1`, `d7cf70b`)
+
+같은 사설 Wi-Fi 공유기 망(RFC 1918)에 연결된 물리 데스크톱 3대(Apple Silicon Mac `macOS 27.0.1`, x64 데스크톱
+`Windows 11 Pro 26H2` 한국어 유선+Wi-Fi 이중 어댑터, ThinkPad T440s `Linux Mint 22.3 XFCE` X11 `ko_KR.UTF-8`)와
+교차 브라우저(Windows·Linux 호스트 레거시 게스트 포털 + Chromium·Edge 공통 웹 앱)로 1~4차 전수 시험(`v1.0.2`,
+`023d651`)을 수행하고, 발견된 결함 11건을 `e1671a1`·`d7cf70b`(`v1.0.3` 동일 앱 코드)에서 수정한 뒤 5차 실기기·교차
+브라우저 재검증까지 완료했다. 물리 휴대폰·태블릿 실기기와 실제 음성 스크린 리더 청취는 대체하지 않는다.
+
+| 플랫폼 / 대상 | OS 및 구성 | 최종 산출물(SHA-256 앞 12자) | 결과 | 비고 |
+| :-- | :-- | :-- | :-- | :-- |
+| macOS universal | Apple Silicon Mac, macOS 27.0.1 | `93d82c723f73` (`intragram-macos.dmg`) | PASS / PARTIAL (열린 실패 0) | `N2`, `F1`, `F3`, `F4`, `F6`~`F8`, `L1`(1 GiB), `L2`(`kill -9` 뒤 `.part` 삭제), `L4`, `U4`, `U5`, `U12`, `U19`, `E5`, `Z1`, `Z2`, `N9` PASS; Gatekeeper 암호 입력·오디오 청취·전역 접근성 토글만 PARTIAL |
+| Windows x64 | x64 데스크톱, Windows 11 Pro 26H2 (한국어, 유선+Wi-Fi 이중 NIC) | `6711e4013abc` (`setup.exe`), `1515c3465fd7` (`portable.zip`) | PASS / PARTIAL (열린 실패 0) | 무관리자 설치·제거(`I1`), 이중 NIC 바인딩·발견(`N1`, `N13`), 방화벽 차단 배너(`N8`), 레거시 포털(`N3`, `N7`, `F5`, `U15`), 3인 방 호스트·1 GiB 전송·변조 거부(`F1`~`F11`, `L1`~`L5`), DPI·민감 클립보드·한국어 Wi-Fi 정보·예전 경로 이전(`U3`, `U11`, `U19`, `8-Windows`), `Z1`, `Z2`, `N9` PASS; 물리 마이크 부재·SAC·클린 PC만 PARTIAL |
+| Linux x64 | ThinkPad T440s, Linux Mint 22.3 XFCE (`ko_KR.UTF-8`) | `926b88fd2f5e` (`intragram-linux-x64.tar.gz`) | PASS / PARTIAL (열린 실패 0) | 설치·메뉴 등록·제거(`I1`), 40분+ 연속 mDNS 탐색 무누수(`N1`, `8-Linux`), AT-SPI 한국어 버튼 라벨 전원 노출(`A1`), PipeWire 음성 녹음·재생(`U2`), 1 GiB 송수신·RSS 일정(`L1`~`L4`), 다크 테마·큰 글씨·420x560 창(`U13`, `U20`, `E9`), `Z1`, `Z2`, `N9` PASS; sudo 방화벽·의존 패키지 제거 시험만 미수행 |
+| 교차 웹 앱·포털 | Mac Chromium ↔ Windows Edge 158, Linux·Windows 앱 ↔ 웹(`IGW1.`) | 배포 웹 및 `d7cf70b` 내장 포털 | PASS / PARTIAL (열린 실패 0) | `W1`, `W3`~`W6`, `W11`, `W14`, `E1`~`E3`, `E6` PASS(`\` 포함 파일명 정제 전송, 탭 닫기·Wi-Fi 단절 시 전송 실패 수렴 및 `.part` 소거, 1:1 초대자·참여자 양방향 조직 자격 검증 포함); 수 GiB 웹 전송·AP 격리 망·모바일 실기기 브라우저는 잔여 |
+
+집계(데스크톱·웹 대상 83개 줄): **PASS 46, PARTIAL 36, FAIL 0, NOT RUN 1**(`N12` 데스크톱 기기 코드 스캔 미해당).
+수정한 11건(`e1671a1`·`d7cf70b`): Windows 레거시 포털 에셋 LF 정규화로 인라인 CSP 해시 불일치 해소, Linux 주기적
+새로고침 시 시스템 D-Bus 소켓 누수 차단(40분+ FD 일정 유지) 및 AT-SPI 아이콘 버튼 접근성 이름 추가, 다중 물리 어댑터
+사설 IPv4 추가 리스닝, Windows 방화벽 인바운드 차단·프로필 불일치 감지 배너, 한국어 Windows `netsh` UTF-8·라벨 파싱,
+검증된 1:1 대화의 수동 IP·발견 타일 발신 재연결 병합, Windows·Linux 실행 중 12/24시간제 전환 즉시 반영, WebRTC 연결
+종료 시 진행 중 전송의 실패 수렴 보장, 웹 발신 파일명 `\` 정제, 1:1 `IGW1.` 초대자 측 상대 조직 자격 표시 키 통일.
 
 ### 2026-11-23~25 단일 Mac 98개 항목 전수 점검 및 일곱 가지 수정 (`818f852`)
 
