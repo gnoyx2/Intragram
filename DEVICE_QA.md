@@ -316,6 +316,7 @@ Windows 11 PC와 물리 Galaxy Z Flip8(`SM-F776N`, Android 17, One UI 9)을 같�
 | N1 | PASS | 같은 Wi-Fi에서 Windows 앱과 Android 앱이 mDNS로 서로를 발견했다. |
 | N2 | PASS | Android에서 Windows의 사설 IPv4와 포트를 직접 입력해 연결했고 Windows에서 해당 Android가 온라인으로 표시됐다. 공인 IPv4·루프백·`0x` 16진 표기·선행 0 표기는 모두 연결 없이 입력 오류로 거부됐다. |
 | N13 | PASS | Android의 셀룰러 데이터와 Wi-Fi를 동시에 켠 상태에서 기기 코드·포털이 셀룰러 인터페이스가 아닌 `wlan0` 사설 주소를 선택했고, 같은 Wi-Fi의 Windows 앱이 그 주소로 연결됐다. |
+| F7 | PASS | 시험 메시지와 대화가 있는 상태에서 Android Panic wipe를 실행하자 진행 중 대화가 즉시 0개가 되고 서버가 중지됐다. 외부 앱 데이터 디렉터리는 존재하지 않았으며, 프로세스 재시작 뒤 기기 별칭이 바뀌어 새 신원 생성도 확인했다. |
 
 다음 항목은 유효한 실측 증거가 있으나 원문 ID의 모든 절차를 아직 마치지 않아 PASS로 집계하지 않는다.
 
