@@ -312,6 +312,7 @@ Windows 11 PC와 물리 Galaxy Z Flip8(`SM-F776N`, Android 17, One UI 9)을 같�
 | ID | 결과 | 실측 범위 |
 | :-- | :-- | :-- |
 | I1 (Android) | PASS | 체크섬이 일치한 릴리스 APK를 `adb install -r`로 설치했다. `dumpsys package`에서 `versionName=1.0.3`, `versionCode=14`를 확인했고 첫 화면이 크래시 없이 열렸다. |
+| U11 | PASS | 앱을 실행한 채 Samsung 설정 UI에서 12/24시간제를 전환했다. 같은 메시지의 말풍선과 검색 결과가 한국어 `오후 9:49`↔`21:49`, 영어 `9:49 PM`↔`21:49`로 재시작 없이 즉시 갱신됐다. 시험 뒤 시스템 한국어·12시간제로 복원했다. |
 | N1 | PASS | 같은 Wi-Fi에서 Windows 앱과 Android 앱이 mDNS로 서로를 발견했다. |
 | N2 | PASS | Android에서 Windows의 사설 IPv4와 포트를 직접 입력해 연결했고 Windows에서 해당 Android가 온라인으로 표시됐다. 공인 IPv4·루프백·`0x` 16진 표기·선행 0 표기는 모두 연결 없이 입력 오류로 거부됐다. |
 | N13 | PASS | Android의 셀룰러 데이터와 Wi-Fi를 동시에 켠 상태에서 기기 코드·포털이 셀룰러 인터페이스가 아닌 `wlan0` 사설 주소를 선택했고, 같은 Wi-Fi의 Windows 앱이 그 주소로 연결됐다. |
@@ -321,7 +322,6 @@ Windows 11 PC와 물리 Galaxy Z Flip8(`SM-F776N`, Android 17, One UI 9)을 같�
 | ID | 현재 판정 | 남은 범위 |
 | :-- | :-- | :-- |
 | I3 | NOT RUN (부분 확인) | 홈·연결 화면의 한국어/영어 전환은 확인했으나 모든 화면 문자열 전수 확인이 남았다. |
-| U11 | NOT RUN (부분 확인) | 실행 중 12→24시간 전환에 말풍선 시각이 즉시 바뀌었으나 검색 결과 시각과 영문 형식 확인이 남았다. |
 | 5a F7 | NOT RUN (부분 확인) | Android 17 로컬 네트워크 선언과 mDNS는 확인했으나 허용·거부·설정 복귀 전 과정 및 API 36 회귀가 남았다. |
 | 8-Android | NOT RUN (부분 확인) | `allowBackup=false`, `FLAG_SECURE`, 최근 작업 가림은 확인했으나 30분 Doze, 16 KiB 페이지, 알림 작은 아이콘 등 나머지가 남았다. |
 | N3 | NOT RUN (부분 확인) | 앱 간 암호화 연결은 확인했으나 포털 QR 실물 스캔 입장이 남았다. |
