@@ -324,7 +324,9 @@ Windows 11 Home 25H2 x64의 기존 실행 창을 Computer Use(@oai/sky)로 직�
 | U3 / DPI 전체·파일/폴더 드롭 | NOT RUN | [GPT-CLI] OS 배율 조합과 폴더 전송 미실행. 모서리 대신 우측/하단 중간 드래그로 좁은 창 시험은 별도 수행. |
 | U20 / IP 연결 대화상자 | PASS | [GPT-CLI] QA 빌드: 주 동작 연결이 취소 왼쪽, Tab은 IP→포트→연결→취소이고 포커스 테두리가 보임. 취소에서 Enter로 닫힘. 실제 연결 시도 없음. |
 | U20 / IP 버튼 툴팁·송신 텍스트 우클릭 | PASS | [GPT-CLI] IP 대화상자 취소 뒤 IP로 연결 툴팁 표시. 글 선택 없는 기존 송신 말풍선 우클릭에 반응·답장·텍스트 복사·나에게서 삭제·모두에게서 삭제 메뉴 표시 후 Escape로 닫음. 동작 실행과 툴팁 전체는 미시험. |
-| E5 / 전체 번들·개별 증명·증인 영수증 클립보드 | NOT RUN | [GPT-CLI] 증적 화면의 기존 배치 1·영수증 8건·전체 JSON 복사 경로 확인까지만. 현재 클립보드가 시험 자료로 식별되지 않아 복사 안 함. 세 경로의 제외 형식/값·60초 소거 모두 미검증, Mac/iPad 보유도 미확인. |
+| E5 / Windows 전체 번들 정책·60초 소거 | PASS | **QA 빌드**, [GPT][감시] 이전 CLI 측정 워커와 메타데이터를 대조: 18:59:08 전체 감사 번들 복사(7,848자), 세 제외 형식 ExcludeClipboardContentFromMonitorProcessing·CanIncludeInClipboardHistory·CanUploadToCloudClipboard 각 4 bytes / DWORD 0, 59.958초 후 EMPTY. 21:01:07 원래 4개 형식 모두 동일하게 복원 기록. 본문 출력·저장 없음. 이번 화면 재복사나 실제 Win+V/클라우드 동기화 관찰을 뜻하지 않음. |
+| E5 / 개별 증명·증인 영수증 | NOT RUN | [GPT] 개별 증명·증인 영수증의 실제 복사/60초 소거는 미실행. 새 메타데이터 워커는 21:33 메모리 백업 7개 형식으로 준비했으나 반복 사용자 입력 감지와 화면 상태 변화로 복사 전 중단. 21:35:14 원래 7개 형식 동일 복원 확인(testCopiesObserved=false). |
+| E5 / Apple 다른 기기·실제 기록 UI/클라우드 | NOT RUN | [사용자] iPhone·Windows 사용 가능. Mac/iPad 교차 확인은 미확인, 이번 Windows 실제 기록 UI·클라우드 동기화 관찰 없음. |
 | A4 / Ctrl+0 추가 대조 | NOT RUN | [GPT-CLI] 앱 200%에서 Ctrl+0 후 크기 변화가 보이지 않음. 입력칸 포커스 Ctrl+=·Ctrl+F도 무반응이라 도구/포커스 영향을 분리 못함. 제품 결함 판정 보류, 물리 키보드 대조 필요. 메뉴로 100% 복원 확인. 기존 다른 수행자의 결과를 대체하지 않음. |
 | N8-b·F9 Windows 클립보드·F9 iOS 백그라운드 재시험 | NOT RUN | [GPT-CLI] 기존 실패는 로컬 보고서에 보존. 이번 N8은 정식 빌드/방화벽 사용자 조작 필요, F9 클립보드는 시험 문자열 교체 및 1회 전송 확인 대기, iOS는 물리 기기 조작 미실행. 기존 FAIL을 PASS로 바꾸지 않음. |
 | U20 PIN·F8·8-Windows 위치 | NOT RUN | [GPT-CLI] Computer Use가 보안/개인정보 설정 변경을 금지하므로 사용자 직접 조작 뒤 검증 필요. 보관 OFF 유지, 위치·PIN 변경 안 함. |
